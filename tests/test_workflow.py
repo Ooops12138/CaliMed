@@ -58,12 +58,8 @@ def test_train_predict_evaluate_without_original_project(prepared, tmp_path, var
     fit, select = partition(data, shuffled=paper)
     assert state["cal_partition"]["fit_patient_ids"] == data.patient_ids[fit].tolist()
     assert state["cal_partition"]["select_patient_ids"] == data.patient_ids[select].tolist()
-    assert state["cal_training"]["ece_weight"] == (
-        0 if variant == "cal_no_soft_ece" else 0.1 if not paper else 0.5
-    )
-    assert state["cal_training"]["nll_weight"] == (
-        0 if variant == "cal_no_nll" else 0.2 if not paper else 1
-    )
+    assert state["cal_training"]["ece_weight"] == (0 if variant == "cal_no_soft_ece" else 0.5)
+    assert state["cal_training"]["nll_weight"] == (0 if variant == "cal_no_nll" else 1.0)
     raw_path, cal_path = tmp_path / "raw.npz", tmp_path / "cal.npz"
     predict(prepared, recommender, "dev", raw_path, batch_size=2)
     predict(prepared, calibrator, "dev", cal_path, batch_size=2)

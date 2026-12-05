@@ -47,10 +47,8 @@ def partition_metadata(data, fit, select):
     }
 
 
-def calibration_settings(config, variant, paper_ablation):
+def calibration_settings(config, variant):
     settings = dict(config["calibration_training"])
-    if paper_ablation:
-        settings.update(config["paper_ablation"]["calibration_training"])
     if variant == "cal_no_soft_ece":
         settings["ece_weight"] = 0.0
     if variant == "cal_no_nll":
@@ -248,7 +246,7 @@ def train_calibrator(
         or saved["rec_cohort"] != "train"
     ):
         raise ValueError("Calibration requires the frozen train-fitted rec_main with history")
-    settings = calibration_settings(data.config, variant, paper_ablation)
+    settings = calibration_settings(data.config, variant)
     batch_size, window = settings["batch_size"], settings["optimizer_window"]
     if batch_size < 1 or window < batch_size or window % batch_size:
         raise ValueError("Optimizer window must be a positive multiple of physical batch size")

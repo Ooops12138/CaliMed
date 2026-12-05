@@ -71,7 +71,8 @@ pytest -q
 Recommendation scores CE Top300 candidates on the fixed 888-drug axis.
 Calibration preserves the original strict `p > 0.5` recommendation set.
 Default fitting/selection uses ordered train5400/600 for recommendation and
-ordered dev5400/600 for calibration. Recipes are in `configs/main.json`.
+ordered dev5400/600 for calibration. Calibration uses `NLL + 0.5 SoftECE`
+for training and model selection. Recipes are in `configs/main.json`.
 
 Ablations are listed in `src/calimed/variants.py`. Select one with
 `train backbone --variant rec_no_patient` or

@@ -55,8 +55,8 @@
     "minimum_epochs": 30,
     "patience": 20,
     "clip_grad_norm": 5.0,
-    "ece_weight": 0.1,
-    "nll_weight": 0.2,
+    "ece_weight": 0.5,
+    "nll_weight": 1.0,
     "selection_ece_weight": 0.5,
     "ece_bins": 15,
     "ece_bandwidth": 0.05
@@ -78,10 +78,6 @@
     "inference_batch_size": 128
   },
   "paper_ablation": {
-    "calibration_split_seed": 13,
-    "calibration_training": {
-      "ece_weight": 0.5,
-      "nll_weight": 1.0
-    }
+    "calibration_split_seed": 13
   }
 }
